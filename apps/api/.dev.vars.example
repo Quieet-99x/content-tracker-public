@@ -1,0 +1,19 @@
+# Copy this file to .dev.vars for local Wrangler development
+# Leave empty if you only want to run in Mock Data mode locally.
+
+# Required for live TikTok & Instagram scraping via Apify
+APIFY_API_TOKEN=
+WEBHOOK_SECRET=change-this-random-webhook-secret
+PUBLIC_API_BASE_URL=http://localhost:8787
+
+# Optional cost estimation rates (USD per 1,000 items)
+APIFY_COST_PER_1K_USD=3.0
+APIFY_IG_COST_PER_1K_PROFILES_USD=2.6
+APIFY_IG_REEL_COST_PER_1K_USD=2.6
+
+# Optional: Auto-label Meta UEP Ads (Instagram) & TikTok Spark Ads
+META_ACCESS_TOKEN=
+TIKTOK_ADS_ACCESS_TOKEN=
+
+# Optional: Protect admin endpoints with an API key (leave empty to disable)
+ADMIN_API_KEY=

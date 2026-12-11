@@ -1,0 +1,28 @@
+name = "content-tracker-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Create your own blank D1 database with:
+#   npx wrangler d1 create content-tracker-db
+# Then paste the generated database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "content-tracker-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "src/db/migrations"
+
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[triggers]
+crons = ["0 23 * * *"]
+
+[vars]
+APIFY_COST_PER_1K_USD = "3.0"
+APIFY_IG_COST_PER_1K_PROFILES_USD = "2.6"
+APIFY_IG_REEL_COST_PER_1K_USD = "2.6"
+PUBLIC_API_BASE_URL = "https://your-worker-name.your-subdomain.workers.dev"

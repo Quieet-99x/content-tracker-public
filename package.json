@@ -1,0 +1,21 @@
+{
+  "name": "tiktok-brand-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "pnpm --filter @tiktok-workspace/api dev",
+    "dev:web": "pnpm --filter @tiktok-workspace/web dev",
+    "build": "pnpm --filter @tiktok-workspace/shared build && pnpm --filter @tiktok-workspace/web build && pnpm --filter @tiktok-workspace/api build",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate:local": "pnpm --filter @tiktok-workspace/api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @tiktok-workspace/api db:migrate:remote",
+    "deploy:api": "pnpm --filter @tiktok-workspace/api deploy",
+    "deploy:web": "pnpm --filter @tiktok-workspace/web build && pnpm --filter @tiktok-workspace/web deploy"
+  },
+  "devDependencies": {
+    "pnpm": "^9.15.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
